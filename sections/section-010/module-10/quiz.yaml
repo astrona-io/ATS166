@@ -1,0 +1,149 @@
+# Knowledge check for section 010, module 10. Contract: scripts/ci/question-bank.schema.json.
+# Keep question ids stable once published.
+schema_version: 1
+kind: question_bank
+id: ats166-010-01
+course_id: ATS166
+status: alpha
+provenance: Original practice material written for this course; not official exam questions.
+scope:
+  type: section
+  id: section-010
+  title: kubectl And The API
+placement:
+  position: after
+  reading: sections/section-010/module-10/course-100-summary.md
+questions:
+- id: ats166-010-01-q01
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Read a kubeconfig and tell its clusters, users and contexts apart.
+  source_readings:
+  - sections/section-010/module-10/course-010-how-kubectl-talks-to-the-api-server.md
+  prompt: Which entry of a kubeconfig joins one cluster and one user, and can name a default namespace?
+  options:
+  - id: a
+    text: A cluster entry.
+    explanation: A cluster entry holds the API server address and its certificate.
+  - id: b
+    text: A user entry.
+    explanation: A user entry holds the credentials.
+  - id: c
+    text: A context entry.
+    explanation: Correct. The `current-context` line picks one context.
+  - id: d
+    text: A namespace entry.
+    explanation: A kubeconfig has no list of namespaces.
+  correct_option: c
+  explanation: A context joins a cluster and a user; the current context decides where commands go.
+- id: ats166-010-01-q02
+  type: single_choice
+  difficulty: beginner
+  learning_objective: See the HTTP requests kubectl sends to the API server.
+  source_readings:
+  - sections/section-010/module-10/course-010-how-kubectl-talks-to-the-api-server.md
+  prompt: Which request does `kubectl -n starfleet get pods` send?
+  options:
+  - id: a
+    text: '`GET /api/v1/namespaces/starfleet/pods`'
+    explanation: Correct. `-v=6` prints this URL.
+  - id: b
+    text: '`POST /api/v1/pods?namespace=starfleet`'
+    explanation: Reading uses `GET`, and the namespace is part of the path.
+  - id: c
+    text: '`GET /apis/apps/v1/namespaces/starfleet/pods`'
+    explanation: Pods are in the core group at `/api/v1`, not in `apps`.
+  - id: d
+    text: An SSH command to the node that runs the pods.
+    explanation: '`kubectl` talks only to the API server, over HTTPS.'
+  correct_option: a
+  explanation: Each kubectl command becomes HTTPS requests to the API server; pods live under `/api/v1/namespaces/<namespace>/pods`.
+- id: ats166-010-01-q03
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Read objects with kubectl get and choose the output format.
+  source_readings:
+  - sections/section-010/module-10/course-020-get-describe-and-explain.md
+  prompt: You need only the IP address of the pod `shuttle`, for a script. Which command prints exactly that?
+  options:
+  - id: a
+    text: '`kubectl get pod shuttle -o wide`'
+    explanation: This prints a whole table row.
+  - id: b
+    text: '`kubectl get pod shuttle -o jsonpath=''{.status.podIP}''`'
+    explanation: Correct. jsonpath prints only the selected value.
+  - id: c
+    text: '`kubectl describe pod shuttle`'
+    explanation: This prints a long report.
+  - id: d
+    text: '`kubectl explain pod.status.podIP`'
+    explanation: This prints the documentation of the field, not its value.
+  correct_option: b
+  explanation: '`-o jsonpath` prints one value; `explain` documents a field but reads no object.'
+- id: ats166-010-01-q04
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Read the events of a pod.
+  source_readings:
+  - sections/section-010/module-10/course-020-get-describe-and-explain.md
+  - sections/section-010/module-10/course-030-debug-a-pod.md
+  prompt: A new pod shows `ImagePullBackOff`. Where do you find the reason the pull failed?
+  options:
+  - id: a
+    text: In `kubectl logs` of the pod.
+    explanation: The container never started, so it has no log.
+  - id: b
+    text: In `kubectl exec` into the container.
+    explanation: There is no running container to exec into.
+  - id: c
+    text: In the Events of `kubectl describe pod`.
+    explanation: Correct. The kubelet records the pull error as a Warning event.
+  - id: d
+    text: In `kubectl api-resources`.
+    explanation: That lists resource types, not pod problems.
+  correct_option: c
+  explanation: A container that never started leaves its cause in the events.
+- id: ats166-010-01-q05
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Find out why a pod fails with kubectl logs.
+  source_readings:
+  - sections/section-010/module-10/course-030-debug-a-pod.md
+  prompt: A pod shows `CrashLoopBackOff` and the current container has just restarted. Which command shows why the last run ended?
+  options:
+  - id: a
+    text: '`kubectl logs <pod> --previous`'
+    explanation: Correct. `--previous` reads the log of the run before the last restart.
+  - id: b
+    text: '`kubectl logs <pod> --tail=1`'
+    explanation: This reads the newest run, which has just started.
+  - id: c
+    text: '`kubectl get pod <pod> -o wide`'
+    explanation: This shows the status and node, not the program output.
+  - id: d
+    text: '`kubectl port-forward <pod> 8080:80`'
+    explanation: A crashing container has no port to forward to.
+  correct_option: a
+  explanation: After a restart, `--previous` shows the output of the run that failed.
+- id: ats166-010-01-q06
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Fix the object that owns a broken pod.
+  source_readings:
+  - sections/section-010/module-10/course-030-debug-a-pod.md
+  prompt: A pod of the Deployment `probe` has a wrong image tag. What is the right fix?
+  options:
+  - id: a
+    text: Edit the image in the pod with `kubectl edit pod`.
+    explanation: The ReplicaSet replaces the pod from the old template; the fix is lost.
+  - id: b
+    text: Delete the pod and wait for a new one.
+    explanation: The new pod uses the same wrong template.
+  - id: c
+    text: Restart the kubelet on the node.
+    explanation: The kubelet is not the problem; the image name is.
+  - id: d
+    text: Change the image in the Deployment, for example with `kubectl set image`.
+    explanation: Correct. The Deployment controller rolls out pods with the new template.
+  correct_option: d
+  explanation: Fix the Deployment, not its pods.

@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+set -euo pipefail
+context="kind-astro-ats-166-playground-010-01"
+if [[ "$(kubectl config current-context)" != "$context" ]]; then
+  printf 'Refusing to operate on another Kubernetes context\n' >&2
+  exit 1
+fi
+lab_directory="$(cd "$(dirname "$0")/.." && pwd)"
+kubectl apply -f "$lab_directory/bootstrap/manifests/start.yaml"
+kubectl -n starfleet rollout status deployment/bridge --timeout=180s
+kubectl -n starfleet wait --for=condition=Ready pod/shuttle --timeout=180s

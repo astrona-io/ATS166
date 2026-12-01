@@ -1,0 +1,148 @@
+# Knowledge check for section 010, module 20. Contract: scripts/ci/question-bank.schema.json.
+# Keep question ids stable once published.
+schema_version: 1
+kind: question_bank
+id: ats166-010-02
+course_id: ATS166
+status: alpha
+provenance: Original practice material written for this course; not official exam questions.
+scope:
+  type: section
+  id: section-010
+  title: kubectl And The API
+placement:
+  position: after
+  reading: sections/section-010/module-20/course-100-summary.md
+questions:
+- id: ats166-010-02-q01
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Name the top-level fields of an object.
+  source_readings:
+  - sections/section-010/module-20/course-010-the-object-model.md
+  prompt: Which top-level field of an object is written by a controller, not by you?
+  options:
+  - id: a
+    text: '`spec`'
+    explanation: '`spec` is the desired state you write.'
+  - id: b
+    text: '`metadata`'
+    explanation: You write the name and labels in `metadata`.
+  - id: c
+    text: '`status`'
+    explanation: Correct. A controller reports the current state there.
+  - id: d
+    text: '`kind`'
+    explanation: '`kind` names the type, and you write it.'
+  correct_option: c
+  explanation: '`spec` is what you want; `status` is what a controller reports.'
+- id: ats166-010-02-q02
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Find the API group and version of a type.
+  source_readings:
+  - sections/section-010/module-20/course-010-the-object-model.md
+  prompt: Which `apiVersion` does a Deployment manifest use on Kubernetes v1.35?
+  options:
+  - id: a
+    text: '`v1`'
+    explanation: '`v1` is the core group, which has no Deployment.'
+  - id: b
+    text: '`apps/v1`'
+    explanation: Correct. `kubectl api-resources --api-group=apps` shows it.
+  - id: c
+    text: '`apps/v1beta1`'
+    explanation: That version was removed; the API server no longer serves it.
+  - id: d
+    text: '`deployments/v1`'
+    explanation: The group is `apps`, not the resource name.
+  correct_option: b
+  explanation: '`apiVersion` is `group/version`; Deployments are in `apps/v1`.'
+- id: ats166-010-02-q03
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Tell namespaced and cluster-scoped types apart.
+  source_readings:
+  - sections/section-010/module-20/course-010-the-object-model.md
+  prompt: Which of these types is cluster-scoped, so its objects belong to no namespace?
+  options:
+  - id: a
+    text: Pod
+    explanation: Pods live in a namespace.
+  - id: b
+    text: ConfigMap
+    explanation: ConfigMaps live in a namespace.
+  - id: c
+    text: Deployment
+    explanation: Deployments live in a namespace.
+  - id: d
+    text: Node
+    explanation: Correct. `kubectl api-resources --namespaced=false` lists it.
+  correct_option: d
+  explanation: Nodes, namespaces and persistent volumes are cluster-scoped.
+- id: ats166-010-02-q04
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Generate a manifest with a client dry run.
+  source_readings:
+  - sections/section-010/module-20/course-020-write-a-manifest.md
+  prompt: What does `kubectl create deployment shuttle --image=... --dry-run=client -o yaml` do?
+  options:
+  - id: a
+    text: It prints a Deployment manifest and creates nothing.
+    explanation: Correct. kubectl builds the object on your machine only.
+  - id: b
+    text: It creates the Deployment and prints it.
+    explanation: A dry run creates nothing.
+  - id: c
+    text: It sends the object through every check of the API server.
+    explanation: That is `--dry-run=server`.
+  - id: d
+    text: It writes the manifest to `shuttle.yaml`.
+    explanation: It prints to the terminal; redirect it with `>` to save it.
+  correct_option: a
+  explanation: '`--dry-run=client -o yaml` writes a draft manifest you can edit.'
+- id: ats166-010-02-q05
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Read the errors of a rejected manifest.
+  source_readings:
+  - sections/section-010/module-20/course-030-create-validate-and-read-back.md
+  prompt: The API server answers `cannot unmarshal number into Go struct field ConfigMap.data of type string`. What is the fix?
+  options:
+  - id: a
+    text: Change `apiVersion` to `apps/v1`.
+    explanation: The ConfigMap is in the core group, `v1`, which is right.
+  - id: b
+    text: 'Put the value in quotes, such as `port: "8080"`.'
+    explanation: Correct. ConfigMap values must be strings.
+  - id: c
+    text: Rename `data` to `binaryData`.
+    explanation: '`binaryData` is for bytes that are not UTF-8 text.'
+  - id: d
+    text: Add `--validate=false` to the apply.
+    explanation: The API server still cannot store a number in a string map.
+  correct_option: b
+  explanation: YAML reads `8080` as a number; quotes make it a string.
+- id: ats166-010-02-q06
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Test a manifest with a server dry run.
+  source_readings:
+  - sections/section-010/module-20/course-030-create-validate-and-read-back.md
+  prompt: You want the API server to check a file, including unknown fields, without storing anything. Which command do you run?
+  options:
+  - id: a
+    text: '`kubectl apply -f shuttle.yaml --dry-run=client`'
+    explanation: A client dry run does not ask the API server.
+  - id: b
+    text: '`kubectl create -f shuttle.yaml`'
+    explanation: This stores the objects.
+  - id: c
+    text: '`kubectl apply -f shuttle.yaml --dry-run=server`'
+    explanation: Correct. The request passes every check but is not stored in etcd.
+  - id: d
+    text: '`kubectl explain -f shuttle.yaml`'
+    explanation: '`explain` documents fields; it does not check a file.'
+  correct_option: c
+  explanation: '`--dry-run=server` runs every check of the API server and stores nothing.'

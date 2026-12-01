@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 280" width="780" height="280" role="img" aria-labelledby="title desc">
+  <title id="title">Namespaces in a cluster</title>
+  <desc id="desc">A cluster with the namespaces starfleet and starfleet-staging. Each holds its own Deployment named scout, with its pods and Service. Nodes and the namespaces themselves are cluster-scoped and belong to no namespace.</desc>
+  <style>
+    .box { fill: #f4f5f7; stroke: #5b6472; }
+    .ask { fill: #fff7e0; stroke: #b7791f; }
+    .ok { fill: #e3f5e8; stroke: #2f855a; }
+    .drop { fill: #fde8e8; stroke: #c53030; }
+    .box, .ask, .ok, .drop { stroke-width: 1.5; }
+    .frame { fill: none; stroke: #9aa5b4; stroke-width: 1.5; stroke-dasharray: 5 4; }
+    text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 14px; fill: #1f2933; }
+    .code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; }
+    .label { font-size: 13px; font-weight: 600; fill: #7b8494; }
+    .good { fill: #2f855a; }
+    .bad { fill: #c53030; }
+    .strong { font-weight: 600; }
+    .line { fill: none; stroke: #7b8494; stroke-width: 1.5; }
+    .okline { fill: none; stroke: #2f855a; stroke-width: 1.75; }
+    .dashed { fill: none; stroke: #c53030; stroke-width: 1.5; stroke-dasharray: 6 5; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path fill="#7b8494" d="M0 0 L10 5 L0 10 z"/></marker>
+    <marker id="arrowok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path fill="#2f855a" d="M0 0 L10 5 L0 10 z"/></marker>
+    <marker id="arrowbad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path fill="#c53030" d="M0 0 L10 5 L0 10 z"/></marker>
+  </defs>
+<rect class="frame" x="10" y="10" width="760" height="260" rx="12"/>
+  <text class="label" x="25" y="35">cluster</text>
+  <rect class="box" x="30" y="50" width="300" height="150" rx="10"/>
+  <text class="code" x="45" y="75">namespace: starfleet</text>
+  <rect class="ask" x="50" y="90" width="120" height="40" rx="6"/>
+  <text class="code" x="110" y="115" text-anchor="middle">deploy/scout</text>
+  <rect class="ask" x="190" y="90" width="120" height="40" rx="6"/>
+  <text class="code" x="250" y="115" text-anchor="middle">svc/scout</text>
+  <rect class="ask" x="50" y="145" width="120" height="40" rx="6"/>
+  <text class="code" x="110" y="170" text-anchor="middle">deploy/probe</text>
+  <rect class="ask" x="190" y="145" width="120" height="40" rx="6"/>
+  <text class="code" x="250" y="170" text-anchor="middle">pod/drifter</text>
+  <rect class="box" x="360" y="50" width="250" height="150" rx="10"/>
+  <text class="code" x="375" y="75">namespace: starfleet-staging</text>
+  <rect class="ask" x="380" y="90" width="120" height="40" rx="6"/>
+  <text class="code" x="440" y="115" text-anchor="middle">deploy/scout</text>
+  <text x="485" y="170" text-anchor="middle">same name, no conflict</text>
+  <rect class="ok" x="635" y="50" width="120" height="40" rx="6"/>
+  <text class="code" x="695" y="75" text-anchor="middle">node</text>
+  <rect class="ok" x="635" y="105" width="120" height="40" rx="6"/>
+  <text class="code" x="695" y="130" text-anchor="middle">namespace</text>
+  <text class="label" x="695" y="170" text-anchor="middle">cluster-scoped</text>
+  <text class="label" x="30" y="240">pods in different namespaces can still reach each other over the network</text>
+</svg>

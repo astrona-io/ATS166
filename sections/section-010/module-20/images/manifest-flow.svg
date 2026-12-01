@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 250" width="780" height="250" role="img" aria-labelledby="title desc">
+  <title id="title">From a draft to running objects</title>
+  <desc id="desc">kubectl create with --dry-run=client -o yaml prints a draft. You edit it into shuttle.yaml, which holds a ConfigMap and a Deployment separated by three dashes. kubectl apply -f sends both objects to the API server, which stores them.</desc>
+  <style>
+    .box { fill: #f4f5f7; stroke: #5b6472; }
+    .ask { fill: #fff7e0; stroke: #b7791f; }
+    .ok { fill: #e3f5e8; stroke: #2f855a; }
+    .drop { fill: #fde8e8; stroke: #c53030; }
+    .box, .ask, .ok, .drop { stroke-width: 1.5; }
+    .frame { fill: none; stroke: #9aa5b4; stroke-width: 1.5; stroke-dasharray: 5 4; }
+    text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 14px; fill: #1f2933; }
+    .code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; }
+    .label { font-size: 13px; font-weight: 600; fill: #7b8494; }
+    .good { fill: #2f855a; }
+    .bad { fill: #c53030; }
+    .strong { font-weight: 600; }
+    .line { fill: none; stroke: #7b8494; stroke-width: 1.5; }
+    .okline { fill: none; stroke: #2f855a; stroke-width: 1.75; }
+    .dashed { fill: none; stroke: #c53030; stroke-width: 1.5; stroke-dasharray: 6 5; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path fill="#7b8494" d="M0 0 L10 5 L0 10 z"/></marker>
+    <marker id="arrowok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path fill="#2f855a" d="M0 0 L10 5 L0 10 z"/></marker>
+    <marker id="arrowbad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path fill="#c53030" d="M0 0 L10 5 L0 10 z"/></marker>
+  </defs>
+<rect class="box" x="20" y="60" width="200" height="110" rx="8"/>
+  <text class="code" x="120" y="92" text-anchor="middle">kubectl create</text>
+  <text class="code" x="120" y="115" text-anchor="middle">--dry-run=client</text>
+  <text class="code" x="120" y="138" text-anchor="middle">-o yaml</text>
+  <text class="label" x="120" y="190" text-anchor="middle">writes a draft</text>
+  <path class="line" d="M220 115 L275 115" marker-end="url(#arrow)"/>
+  <rect class="ask" x="280" y="30" width="200" height="170" rx="8"/>
+  <text class="strong" x="380" y="55" text-anchor="middle">shuttle.yaml</text>
+  <rect class="box" x="300" y="70" width="160" height="45" rx="6"/>
+  <text class="code" x="380" y="98" text-anchor="middle">ConfigMap</text>
+  <text class="code" x="380" y="135" text-anchor="middle">---</text>
+  <rect class="box" x="300" y="145" width="160" height="45" rx="6"/>
+  <text class="code" x="380" y="173" text-anchor="middle">Deployment</text>
+  <text class="label" x="380" y="222" text-anchor="middle">you edit and keep it</text>
+  <path class="okline" d="M480 115 L555 115" marker-end="url(#arrowok)"/>
+  <text class="code" x="518" y="105" text-anchor="middle">apply -f</text>
+  <rect class="ok" x="560" y="60" width="200" height="110" rx="8"/>
+  <text class="strong" x="660" y="100" text-anchor="middle">API server</text>
+  <text x="660" y="125" text-anchor="middle">checks and stores</text>
+  <text x="660" y="148" text-anchor="middle">both objects</text>
+</svg>

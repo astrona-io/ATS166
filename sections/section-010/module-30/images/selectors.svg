@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 270" width="780" height="270" role="img" aria-labelledby="title desc">
+  <title id="title">Three selectors on four pods</title>
+  <desc id="desc">Four pods with labels: drifter app=drifter tier=tools, probe app=probe tier=api, and two scout pods app=scout tier=web. tier=web selects the two scout pods. tier in (web,api) selects the scout pods and probe. !tier selects none.</desc>
+  <style>
+    .box { fill: #f4f5f7; stroke: #5b6472; }
+    .ask { fill: #fff7e0; stroke: #b7791f; }
+    .ok { fill: #e3f5e8; stroke: #2f855a; }
+    .drop { fill: #fde8e8; stroke: #c53030; }
+    .box, .ask, .ok, .drop { stroke-width: 1.5; }
+    .frame { fill: none; stroke: #9aa5b4; stroke-width: 1.5; stroke-dasharray: 5 4; }
+    text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 14px; fill: #1f2933; }
+    .code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; }
+    .label { font-size: 13px; font-weight: 600; fill: #7b8494; }
+    .good { fill: #2f855a; }
+    .bad { fill: #c53030; }
+    .strong { font-weight: 600; }
+    .line { fill: none; stroke: #7b8494; stroke-width: 1.5; }
+    .okline { fill: none; stroke: #2f855a; stroke-width: 1.75; }
+    .dashed { fill: none; stroke: #c53030; stroke-width: 1.5; stroke-dasharray: 6 5; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path fill="#7b8494" d="M0 0 L10 5 L0 10 z"/></marker>
+    <marker id="arrowok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path fill="#2f855a" d="M0 0 L10 5 L0 10 z"/></marker>
+    <marker id="arrowbad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path fill="#c53030" d="M0 0 L10 5 L0 10 z"/></marker>
+  </defs>
+<rect class="box" x="20" y="20" width="170" height="75" rx="8"/>
+  <text class="strong" x="105" y="42" text-anchor="middle">drifter</text>
+  <text class="code" x="105" y="63" text-anchor="middle">app=drifter</text>
+  <text class="code" x="105" y="83" text-anchor="middle">tier=tools</text>
+  <rect class="box" x="210" y="20" width="170" height="75" rx="8"/>
+  <text class="strong" x="295" y="42" text-anchor="middle">probe</text>
+  <text class="code" x="295" y="63" text-anchor="middle">app=probe</text>
+  <text class="code" x="295" y="83" text-anchor="middle">tier=api</text>
+  <rect class="ok" x="400" y="20" width="170" height="75" rx="8"/>
+  <text class="strong" x="485" y="42" text-anchor="middle">scout (1)</text>
+  <text class="code" x="485" y="63" text-anchor="middle">app=scout</text>
+  <text class="code" x="485" y="83" text-anchor="middle">tier=web</text>
+  <rect class="ok" x="590" y="20" width="170" height="75" rx="8"/>
+  <text class="strong" x="675" y="42" text-anchor="middle">scout (2)</text>
+  <text class="code" x="675" y="63" text-anchor="middle">app=scout</text>
+  <text class="code" x="675" y="83" text-anchor="middle">tier=web</text>
+  <text class="code" x="20" y="135">-l tier=web</text>
+  <path class="okline" d="M400 130 L760 130"/>
+  <text x="580" y="150" text-anchor="middle">both scout pods</text>
+  <text class="code" x="20" y="190">-l 'tier in (web,api)'</text>
+  <path class="okline" d="M210 185 L760 185"/>
+  <text x="485" y="205" text-anchor="middle">probe and both scout pods</text>
+  <text class="code" x="20" y="245">-l '!tier'</text>
+  <text x="485" y="245" text-anchor="middle">no pod: every pod has a tier label</text>
+</svg>
