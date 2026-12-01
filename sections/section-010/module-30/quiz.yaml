@@ -1,0 +1,148 @@
+# Knowledge check for section 010, module 30. Contract: scripts/ci/question-bank.schema.json.
+# Keep question ids stable once published.
+schema_version: 1
+kind: question_bank
+id: ats166-010-03
+course_id: ATS166
+status: alpha
+provenance: Original practice material written for this course; not official exam questions.
+scope:
+  type: section
+  id: section-010
+  title: kubectl And The API
+placement:
+  position: after
+  reading: sections/section-010/module-30/course-100-summary.md
+questions:
+- id: ats166-010-03-q01
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Explain what a namespace scopes.
+  source_readings:
+  - sections/section-010/module-30/course-010-namespaces.md
+  prompt: Two Deployments are both named `scout`. When can they exist at the same time?
+  options:
+  - id: a
+    text: Never; object names are unique in the whole cluster.
+    explanation: Names are unique only inside one namespace.
+  - id: b
+    text: When they are in different namespaces.
+    explanation: Correct. A namespace scopes the names of the objects in it.
+  - id: c
+    text: When they have different labels.
+    explanation: Labels do not make a name unique.
+  - id: d
+    text: When they use different images.
+    explanation: The image has nothing to do with the name.
+  correct_option: b
+  explanation: A name must be unique only inside its namespace.
+- id: ats166-010-03-q02
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Work in a namespace with kubectl.
+  source_readings:
+  - sections/section-010/module-30/course-010-namespaces.md
+  prompt: '`kubectl get pods` prints `No resources found in default namespace.`, but the pods run in `starfleet`. What is the quickest fix?'
+  options:
+  - id: a
+    text: Run `kubectl get pods -n starfleet`.
+    explanation: Correct. `-n` names the namespace for one command.
+  - id: b
+    text: Create the pods again in `default`.
+    explanation: The pods are fine; the command looks in the wrong place.
+  - id: c
+    text: Run `kubectl get pods --show-labels`.
+    explanation: This still looks in `default`.
+  - id: d
+    text: Delete the namespace `default`.
+    explanation: Never do that; it does not help either.
+  correct_option: a
+  explanation: Without `-n`, kubectl uses the namespace of the context.
+- id: ats166-010-03-q03
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Change a label on an object.
+  source_readings:
+  - sections/section-010/module-30/course-020-labels-and-selectors.md
+  prompt: The pod `drifter` has `tier=tools`. Which command changes it to `tier=debug`?
+  options:
+  - id: a
+    text: '`kubectl label pod drifter tier=debug`'
+    explanation: 'kubectl refuses: the key already has a value.'
+  - id: b
+    text: '`kubectl label pod drifter tier-debug`'
+    explanation: A trailing minus removes a label; this is not valid syntax.
+  - id: c
+    text: '`kubectl annotate pod drifter tier=debug`'
+    explanation: That adds an annotation, not a label.
+  - id: d
+    text: '`kubectl label pod drifter tier=debug --overwrite`'
+    explanation: Correct. `--overwrite` allows a new value.
+  correct_option: d
+  explanation: Changing an existing label value needs `--overwrite`.
+- id: ats166-010-03-q04
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Write set-based selectors.
+  source_readings:
+  - sections/section-010/module-30/course-020-labels-and-selectors.md
+  prompt: Which selector matches pods with `tier=web` or `tier=api`?
+  options:
+  - id: a
+    text: '`-l ''tier in (web,api)''`'
+    explanation: Correct. `in` tests a set of values.
+  - id: b
+    text: '`-l tier=web,tier=api`'
+    explanation: A comma means "and"; no pod has both values.
+  - id: c
+    text: '`-l ''!tier''`'
+    explanation: This matches pods without a `tier` label.
+  - id: d
+    text: '`-l tier`'
+    explanation: This matches every pod with a `tier` label, whatever the value.
+  correct_option: a
+  explanation: '`key in (a,b)` matches any value in the list.'
+- id: ats166-010-03-q05
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Explain how a Service finds its pods.
+  source_readings:
+  - sections/section-010/module-30/course-030-how-kubernetes-uses-labels.md
+  prompt: A Service has the selector `app=scout,tier=web`. Which pods does the EndpointSlice controller list as its endpoints?
+  options:
+  - id: a
+    text: Every pod in the namespace.
+    explanation: Only pods that match the selector are listed.
+  - id: b
+    text: Only pods created by the Deployment `scout`.
+    explanation: The selector does not care who created a pod.
+  - id: c
+    text: Ready pods that have both labels `app=scout` and `tier=web`.
+    explanation: Correct. Any ready pod that matches is listed.
+  - id: d
+    text: Pods with `app=scout` or `tier=web`.
+    explanation: A comma means "and", not "or".
+  correct_option: c
+  explanation: Endpoints are the ready pods whose labels match every part of the selector.
+- id: ats166-010-03-q06
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Predict what controllers do when a label changes.
+  source_readings:
+  - sections/section-010/module-30/course-030-how-kubernetes-uses-labels.md
+  prompt: You change the label `app=scout` to `app=quarantine` on one pod of the Deployment `scout`. What happens?
+  options:
+  - id: a
+    text: The pod is deleted at once.
+    explanation: The pod keeps running; nothing owns it any more.
+  - id: b
+    text: The ReplicaSet creates a new pod, and the old pod leaves the Service.
+    explanation: Correct. Both selectors stop matching the old pod.
+  - id: c
+    text: Nothing; the ReplicaSet remembers its pods by name.
+    explanation: A ReplicaSet finds its pods by selector, not by name.
+  - id: d
+    text: The Deployment changes its selector to `app=quarantine`.
+    explanation: A Deployment selector cannot change after creation.
+  correct_option: b
+  explanation: The ReplicaSet replaces the pod it no longer counts, and the Service drops it.

@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 300" width="780" height="300" role="img" aria-labelledby="title desc">
+  <title id="title">How a Service and a ReplicaSet find pods</title>
+  <desc id="desc">The Service scout selects app=scout, and its EndpointSlice lists the ready matching pods. The ReplicaSet owns pods with app=scout and its pod-template-hash. A pod relabelled app=quarantine leaves both groups; the ReplicaSet creates a replacement and the old pod keeps running without an owner.</desc>
+  <style>
+    .box { fill: #f4f5f7; stroke: #5b6472; }
+    .ask { fill: #fff7e0; stroke: #b7791f; }
+    .ok { fill: #e3f5e8; stroke: #2f855a; }
+    .drop { fill: #fde8e8; stroke: #c53030; }
+    .box, .ask, .ok, .drop { stroke-width: 1.5; }
+    .frame { fill: none; stroke: #9aa5b4; stroke-width: 1.5; stroke-dasharray: 5 4; }
+    text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 14px; fill: #1f2933; }
+    .code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; }
+    .label { font-size: 13px; font-weight: 600; fill: #7b8494; }
+    .good { fill: #2f855a; }
+    .bad { fill: #c53030; }
+    .strong { font-weight: 600; }
+    .line { fill: none; stroke: #7b8494; stroke-width: 1.5; }
+    .okline { fill: none; stroke: #2f855a; stroke-width: 1.75; }
+    .dashed { fill: none; stroke: #c53030; stroke-width: 1.5; stroke-dasharray: 6 5; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path fill="#7b8494" d="M0 0 L10 5 L0 10 z"/></marker>
+    <marker id="arrowok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path fill="#2f855a" d="M0 0 L10 5 L0 10 z"/></marker>
+    <marker id="arrowbad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path fill="#c53030" d="M0 0 L10 5 L0 10 z"/></marker>
+  </defs>
+<rect class="box" x="20" y="20" width="220" height="60" rx="8"/>
+  <text class="code" x="130" y="45" text-anchor="middle">svc/scout</text>
+  <text class="code" x="130" y="67" text-anchor="middle">selector: app=scout</text>
+  <rect class="box" x="540" y="20" width="220" height="60" rx="8"/>
+  <text class="code" x="650" y="45" text-anchor="middle">rs/scout-584b8c685b</text>
+  <text class="code" x="650" y="67" text-anchor="middle">app=scout + hash</text>
+  <rect class="ok" x="130" y="150" width="160" height="60" rx="8"/>
+  <text class="strong" x="210" y="175" text-anchor="middle">scout-...-vpkhc</text>
+  <text class="code" x="210" y="197" text-anchor="middle">app=scout</text>
+  <rect class="ok" x="310" y="150" width="160" height="60" rx="8"/>
+  <text class="strong" x="390" y="175" text-anchor="middle">scout-...-fdp49</text>
+  <text class="code" x="390" y="197" text-anchor="middle">app=scout (new)</text>
+  <rect class="drop" x="530" y="150" width="200" height="60" rx="8"/>
+  <text class="strong" x="630" y="175" text-anchor="middle">scout-...-hq82n</text>
+  <text class="code" x="630" y="197" text-anchor="middle">app=quarantine</text>
+  <path class="okline" d="M130 82 L200 148" marker-end="url(#arrowok)"/>
+  <path class="okline" d="M160 82 L380 148" marker-end="url(#arrowok)"/>
+  <path class="line" d="M600 82 L230 148" marker-end="url(#arrow)"/>
+  <path class="line" d="M620 82 L410 148" marker-end="url(#arrow)"/>
+  <path class="dashed" d="M660 82 L630 148"/>
+  <text class="label" x="630" y="230" text-anchor="middle">no longer owned</text>
+  <text class="label" x="20" y="250">green: EndpointSlice lists the pod; grey: ReplicaSet owns the pod</text>
+  <text class="label" x="20" y="275">the relabelled pod keeps running, with no owner and no traffic</text>
+</svg>

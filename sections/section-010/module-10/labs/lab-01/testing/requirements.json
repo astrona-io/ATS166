@@ -1,0 +1,39 @@
+{
+  "context": "kind-astro-ats-166-lab-010-01-01",
+  "cluster": "astro-ats-166-lab-010-01-01",
+  "namespace": "starfleet-166-010-01-01",
+  "resources": [
+    {
+      "kind": "deployment",
+      "name": "bridge",
+      "namespace": "starfleet-166-010-01-01",
+      "expected": {
+        "metadata": {
+          "name": "bridge",
+          "namespace": "starfleet-166-010-01-01"
+        },
+        "spec": {
+          "selector": {
+            "matchLabels": {
+              "app": "bridge"
+            }
+          }
+        }
+      },
+      "state": "deployment"
+    },
+    {
+      "kind": "pod",
+      "name": "shuttle",
+      "namespace": "starfleet-166-010-01-01",
+      "expected": {
+        "metadata": {
+          "name": "shuttle",
+          "namespace": "starfleet-166-010-01-01"
+        }
+      },
+      "state": "pod"
+    }
+  ],
+  "behavior": []
+}

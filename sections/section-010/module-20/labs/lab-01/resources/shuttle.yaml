@@ -1,0 +1,30 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: shuttle-config
+  namespace: starfleet-166-010-02-01
+data:
+  mode: orbit
+  port: 8080
+---
+apiVersion: apps/v1beta1
+kind: Deployment
+metadata:
+  name: shuttle
+  namespace: starfleet-166-010-02-01
+spec:
+  replica: 2
+  selector:
+    matchLabels:
+      app: shuttle
+  template:
+    metadata:
+      labels:
+        app: shuttle
+    spec:
+      containers:
+      - name: web
+        image: docker.io/library/nginx:1.30.8-alpine
+        envFrom:
+        - configMapRef:
+            name: shuttle-config

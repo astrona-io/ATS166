@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 230" width="780" height="230" role="img" aria-labelledby="title desc">
+  <title id="title">The checks before an object is stored</title>
+  <desc id="desc">Four checks in order. kubectl maps apiVersion and kind to a resource. The API server decodes the JSON strictly and checks field types. Validation checks rules such as a selector that matches the template labels. Only then is the object stored in etcd. A mistake stops the object at the first check it fails.</desc>
+  <style>
+    .box { fill: #f4f5f7; stroke: #5b6472; }
+    .ask { fill: #fff7e0; stroke: #b7791f; }
+    .ok { fill: #e3f5e8; stroke: #2f855a; }
+    .drop { fill: #fde8e8; stroke: #c53030; }
+    .box, .ask, .ok, .drop { stroke-width: 1.5; }
+    .frame { fill: none; stroke: #9aa5b4; stroke-width: 1.5; stroke-dasharray: 5 4; }
+    text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 14px; fill: #1f2933; }
+    .code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; }
+    .label { font-size: 13px; font-weight: 600; fill: #7b8494; }
+    .good { fill: #2f855a; }
+    .bad { fill: #c53030; }
+    .strong { font-weight: 600; }
+    .line { fill: none; stroke: #7b8494; stroke-width: 1.5; }
+    .okline { fill: none; stroke: #2f855a; stroke-width: 1.75; }
+    .dashed { fill: none; stroke: #c53030; stroke-width: 1.5; stroke-dasharray: 6 5; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path fill="#7b8494" d="M0 0 L10 5 L0 10 z"/></marker>
+    <marker id="arrowok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path fill="#2f855a" d="M0 0 L10 5 L0 10 z"/></marker>
+    <marker id="arrowbad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path fill="#c53030" d="M0 0 L10 5 L0 10 z"/></marker>
+  </defs>
+<rect class="box" x="20" y="40" width="160" height="90" rx="8"/>
+  <text class="strong" x="100" y="68" text-anchor="middle">1. map the type</text>
+  <text class="code" x="100" y="92" text-anchor="middle">apiVersion</text>
+  <text class="code" x="100" y="112" text-anchor="middle">kind</text>
+  <path class="line" d="M180 85 L210 85" marker-end="url(#arrow)"/>
+  <rect class="box" x="215" y="40" width="160" height="90" rx="8"/>
+  <text class="strong" x="295" y="68" text-anchor="middle">2. decode</text>
+  <text x="295" y="92" text-anchor="middle">field types,</text>
+  <text x="295" y="112" text-anchor="middle">unknown fields</text>
+  <path class="line" d="M375 85 L405 85" marker-end="url(#arrow)"/>
+  <rect class="box" x="410" y="40" width="160" height="90" rx="8"/>
+  <text class="strong" x="490" y="68" text-anchor="middle">3. validate</text>
+  <text x="490" y="92" text-anchor="middle">rules, such as</text>
+  <text x="490" y="112" text-anchor="middle">selector = labels</text>
+  <path class="okline" d="M570 85 L600 85" marker-end="url(#arrowok)"/>
+  <rect class="ok" x="605" y="40" width="155" height="90" rx="8"/>
+  <text class="strong" x="682" y="78" text-anchor="middle">4. store</text>
+  <text class="code" x="682" y="102" text-anchor="middle">etcd</text>
+  <text class="label" x="100" y="160" text-anchor="middle">kubectl</text>
+  <text class="label" x="392" y="160" text-anchor="middle">API server</text>
+  <text class="code" x="100" y="200" text-anchor="middle">apps/v1beta1</text>
+  <text class="code" x="295" y="200" text-anchor="middle">port: 8080, replica</text>
+  <text class="code" x="490" y="200" text-anchor="middle">app: other</text>
+  <text class="code" x="682" y="200" text-anchor="middle">--dry-run=server</text>
+  <text class="code" x="682" y="218" text-anchor="middle">stops before here</text>
+</svg>
