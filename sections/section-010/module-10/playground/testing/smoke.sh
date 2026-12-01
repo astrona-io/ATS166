@@ -35,7 +35,14 @@ for attempt in $(seq 1 60); do
   [ "$(kubectl -n starfleet get pod crasher -o jsonpath='{.status.containerStatuses[0].restartCount}')" -ge 1 ] 2>/dev/null && break
   sleep 2
 done
-kubectl -n starfleet logs crasher --previous | has 'is missing' || fail 'logs --previous'
+# restartCount can reach 1 a moment before the log of the first run can be
+# read, so retry the read instead of failing on the first try.
+previous_ok=
+for attempt in $(seq 1 30); do
+  kubectl -n starfleet logs crasher --previous 2>/dev/null | has 'is missing' && { previous_ok=1; break; }
+  sleep 2
+done
+[ -n "$previous_ok" ] || fail 'logs --previous'
 kubectl -n starfleet delete pod crasher
 kubectl -n starfleet port-forward deployment/bridge 18080:80 >/dev/null 2>&1 &
 forward=$!
